@@ -112,7 +112,7 @@ section{padding:92px 0}
     <p class="sub">Uma análise individual comigo, Rafael Albergaria. Você sai da sessão sabendo <b>onde o negócio trava e o que fazer primeiro</b>, e recebe todo o direcionamento em um documento.</p>
     <div class="cta-linha">
       <a class="btn" href="#investimento">Quero diagnosticar meu negócio</a>
-      <p class="num">Sessão individual + documento · R$ 997</p>
+      <p class="num">Sessão individual + documento · <span data-preco="estrategico">R$ 697</span><span class="so-ab"> no valor de abertura</span></p>
     </div>
   </div>
   <div class="palco">
@@ -463,6 +463,9 @@ section{padding:92px 0}
 .plano .com{font:400 12.5px var(--mono);color:var(--ouro-escuro);margin:6px 0 22px}
 .plano .valor{font:500 52px/1 var(--sans);letter-spacing:-.04em}
 .plano .parcela{font-size:14.5px;color:var(--cinza);margin:8px 0 22px}
+.plano .de{display:block;font:400 17px var(--sans);letter-spacing:0;color:var(--cinza);margin-bottom:6px}
+.ab-tag{display:inline-block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--preto);color:var(--ouro);border-radius:999px;padding:4px 9px;margin-right:8px;vertical-align:1px}
+.sem-ab .so-ab{display:none!important}
 .plano ul{margin:0;padding:18px 0 0;list-style:none;border-top:1px solid var(--fio-claro);display:grid;gap:8px;font-size:15.5px}
 .plano li{padding-left:22px;position:relative}.plano li::before{content:"✓";position:absolute;left:0;color:var(--ouro-escuro);font-size:13px;top:2px}
 .acao{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;background:var(--preto);color:var(--osso);border-radius:var(--raio);padding:22px 28px}
@@ -476,29 +479,29 @@ section{padding:92px 0}
   <h2>Escolha a profundidade <em>do seu diagnóstico.</em></h2>
   <div class="planos">
     <label class="plano" for="plano-1">
-      <input type="radio" name="plano" id="plano-1" value="997" checked>
+      <input type="radio" name="plano" id="plano-1" value="estrategico" checked>
       <span class="sel" aria-hidden="true"></span>
       <h3>Diagnóstico Estratégico</h3>
       <p class="com">Com Rafael Albergaria</p>
-      <div class="valor num">R$ 997</div>
-      <p class="parcela num">Pix ou até 6x de R$ 166,17 sem juros</p>
+      <div class="valor num"><s class="de so-ab" data-cheio="estrategico">R$ 997</s><span data-preco="estrategico">R$ 697</span></div>
+      <p class="parcela num"><span class="ab-tag so-ab">Valor de abertura</span>Pix ou até 6x de <span data-parc="estrategico">R$ 116,17</span> sem juros</p>
       <ul><li>Sessão individual por vídeo</li><li>Leitura prévia do seu negócio</li><li>Nota do negócio em 10 pilares</li><li>Documento com plano de ação por prioridade</li></ul>
     </label>
     <label class="plano" for="plano-2">
-      <input type="radio" name="plano" id="plano-2" value="1494">
+      <input type="radio" name="plano" id="plano-2" value="estrategico_operacional">
       <span class="sel" aria-hidden="true"></span>
       <h3>Estratégico + Operacional</h3>
       <p class="com">Com Rafael Albergaria e Beatriz Soeiro</p>
-      <div class="valor num">R$ 1.494</div>
-      <p class="parcela num">Pix ou até 6x de R$ 249,00 sem juros</p>
+      <div class="valor num"><s class="de so-ab" data-cheio="estrategico_operacional">R$ 1.494</s><span data-preco="estrategico_operacional">R$ 997</span></div>
+      <p class="parcela num"><span class="ab-tag so-ab">Valor de abertura</span>Pix ou até 6x de <span data-parc="estrategico_operacional">R$ 166,17</span> sem juros</p>
       <ul><li>Tudo do Diagnóstico Estratégico</li><li>Sessão complementar com a Beatriz</li><li>Um processo redesenhado</li><li>Oportunidades de automação e de IA</li><li>Documento operacional</li></ul>
     </label>
   </div>
   <div class="acao">
-    <div class="total"><span>Investimento total</span><b class="num" id="total-valor">R$ 997</b></div>
+    <div class="total"><span>Investimento total</span><b class="num" id="total-valor">R$ 697</b></div>
     <a class="btn" href="#perfil">Quero diagnosticar meu negócio</a>
   </div>
-  <p class="vagas">Sem mensalidade e sem renovação. São 6 diagnósticos por mês. <span class="pend">[confirmar se o limite é regra]</span></p>
+  <p class="vagas"><span class="so-ab"><b>Valor de abertura para as 6 primeiras sessões<span id="restam"></span>.</b> Em troca, você topa contar como foi, em um depoimento depois da sua sessão. Depois, o valor passa a ser <span data-cheio="estrategico">R$ 997</span> e <span data-cheio="estrategico_operacional">R$ 1.494</span>. </span>Sem mensalidade e sem renovação.</p>
 </div></section>
 
 <style>
@@ -620,6 +623,7 @@ html:not(.js) .passo{margin-bottom:30px}
     <details><summary>Uma sessão é suficiente?</summary><p>É, porque o trabalho começa antes. Você responde o formulário do negócio, eu estudo o seu cenário e entro na sessão com o direcionamento pronto. Os 40 minutos ficam para as suas dúvidas e para aprofundar o que você trouxe.</p></details>
     <details><summary>Posso tirar dúvidas depois?</summary><p>Não. É sessão única, sem suporte. Por isso o documento sai completo, para você executar sem uma segunda conversa.</p></details>
     <details><summary>E se eu achar que não era para mim?</summary><p>Você pode desistir em até 7 dias depois do pagamento e recebe o valor de volta, como prevê o Código de Defesa do Consumidor para compras feitas pela internet. É só avisar pelo WhatsApp.</p></details>
+    <details class="so-ab"><summary>Por que existe um valor de abertura?</summary><p>Porque é a primeira turma do diagnóstico. As 6 primeiras sessões saem por um valor menor, e em troca a pessoa conta como foi, em um depoimento depois da sessão. Quando essas vagas acabam, o valor sobe.</p></details>
     <details><summary>Qual a diferença para uma mentoria?</summary><p>Mentoria tem encontros recorrentes e conteúdo igual para o grupo. Aqui eu olho o seu negócio e aponto o que faria no seu lugar.</p></details>
     <details><summary>Sou de outra área da saúde. Posso participar?</summary><p>Pode. O assunto é negócio. Vale para nutricionistas, personal trainers, psicólogos, fisioterapeutas e outros profissionais que atendem.</p></details>
     <details><summary>Como é definido o horário?</summary><p>Depois do pagamento você recebe, em até 24 horas úteis, três opções de data no WhatsApp. As sessões são em dias úteis, por vídeo.</p></details>
@@ -633,7 +637,7 @@ html:not(.js) .passo{margin-bottom:30px}
   <p>Pagamento processado por Beatriz Soeiro Pereira de Jesus · CNPJ 70.066.649/0001-90</p>
   <p>Termos da sessão · Política de privacidade · Contato <span class="pend">[pendente: textos e links]</span></p>
 </div></footer>
-<div class="fixo"><span class="num"><b id="fixo-valor">R$ 997</b>diagnóstico individual</span><a class="btn" href="#investimento">Quero diagnosticar</a></div>
+<div class="fixo"><span class="num"><b id="fixo-valor">R$ 697</b>diagnóstico individual</span><a class="btn" href="#investimento">Quero diagnosticar</a></div>
 <script>
 (function(){
   var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,temIO='IntersectionObserver' in window;
@@ -641,11 +645,20 @@ html:not(.js) .passo{margin-bottom:30px}
 
   /* investimento */
   var total=document.getElementById('total-valor'),fixo=document.getElementById('fixo-valor');
-  function valor(){var e=document.querySelector('input[name="plano"]:checked');return e?parseInt(e.value,10):997}
-  function brl(n){return 'R$ '+n.toLocaleString('pt-BR')}
-  function resumo(){document.getElementById('resumo-ok').textContent='Você escolheu o '+(valor()>997?'Diagnóstico Estratégico + Operacional':'Diagnóstico Estratégico')+', no total de '+brl(valor())+'. Informe seu contato para seguir ao pagamento.'}
+  /* preços: os de abertura valem até o servidor dizer o contrário (ele é quem cobra) */
+  var P={estrategico:697,estrategico_operacional:997},CHEIO={estrategico:997,estrategico_operacional:1494};
+  function plano(){var e=document.querySelector('input[name="plano"]:checked');return e?e.value:'estrategico'}
+  function valor(){return P[plano()]}
+  function brl(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+  function parc(n){return 'R$ '+(n/6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function pintaPrecos(){
+    document.querySelectorAll('[data-preco]').forEach(function(e){e.textContent=brl(P[e.dataset.preco])});
+    document.querySelectorAll('[data-parc]').forEach(function(e){e.textContent=parc(P[e.dataset.parc])});
+    document.querySelectorAll('[data-cheio]').forEach(function(e){e.textContent=brl(CHEIO[e.dataset.cheio])});
+  }
+  function resumo(){document.getElementById('resumo-ok').textContent='Você escolheu o '+(plano()==='estrategico_operacional'?'Diagnóstico Estratégico + Operacional':'Diagnóstico Estratégico')+', no total de '+brl(valor())+'. Informe seu contato para seguir ao pagamento.'}
   function atualiza(){total.textContent=brl(valor());fixo.textContent=brl(valor());resumo()}
-  document.querySelectorAll('input[name="plano"]').forEach(function(e){e.addEventListener('change',atualiza)});atualiza();
+  document.querySelectorAll('input[name="plano"]').forEach(function(e){e.addEventListener('change',atualiza)});pintaPrecos();atualiza();
 
   /* formulário em etapas */
   var form=document.getElementById('form-perfil'),passos=[].slice.call(form.querySelectorAll('.passo')),atual=0;
@@ -682,13 +695,21 @@ html:not(.js) .passo{margin-bottom:30px}
 
   /* pagamento */
   var API='https://ncmfxpqwaeugupobmstj.supabase.co/functions/v1/dx-checkout';
+  fetch(API+'?precos=1').then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.estrategico)return;
+    P={estrategico:j.estrategico,estrategico_operacional:j.estrategico_operacional};
+    if(j.cheio)CHEIO=j.cheio;
+    document.documentElement.classList.toggle('sem-ab',!j.abertura);
+    var rr=document.getElementById('restam');if(rr&&j.abertura&&j.restantes)rr.textContent=' (restam '+j.restantes+')';
+    pintaPrecos();atualiza();
+  }).catch(function(){});
   var qs=new URLSearchParams(location.search),pagTxt=document.getElementById('aviso-pag-txt'),btnPagar=document.getElementById('btn-pagar');
   function avisaPag(t){pagTxt.textContent=t;pag.classList.add('ver')}
   btnPagar.addEventListener('click',function(){
     var nome=document.getElementById('nome').value.trim(),w=document.getElementById('whats').value.replace(/\D/g,'');
     if(!nome||w.length<10){erro.textContent='Preencha nome e WhatsApp com DDD para seguir.';erro.classList.add('ver');pag.classList.remove('ver');return}
     erro.classList.remove('ver');avisaPag('Abrindo o pagamento…');btnPagar.disabled=true;
-    var dados={nome:nome,whatsapp:w,plano:valor()>997?'estrategico_operacional':'estrategico',atende:marcado('atende'),fatura:marcado('fatura'),gargalo:marcado('gargalo')};
+    var dados={nome:nome,whatsapp:w,plano:plano(),atende:marcado('atende'),fatura:marcado('fatura'),gargalo:marcado('gargalo')};
     if(qs.get('teste'))dados.teste=qs.get('teste');
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})

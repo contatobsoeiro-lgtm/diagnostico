@@ -749,6 +749,8 @@ html:not(.js) .passo{margin-bottom:30px}
         <label><input type="radio" name="renovacao" value="não sei">Não sei</label><label><input type="radio" name="renovacao" value="até 3">Até 3</label><label><input type="radio" name="renovacao" value="4 a 6">4 a 6</label><label><input type="radio" name="renovacao" value="7 ou mais">7 ou mais</label></div></div>
     </fieldset>
     <fieldset class="bloco-f"><legend>3 · Como funciona hoje</legend>
+      <label class="q"><span>Quantos contatos novos chegam por semana, mais ou menos?</span><input type="text" name="leads_semana" inputmode="numeric"></label>
+      <label class="q"><span>Em quanto tempo alguém responde um contato novo?</span><input type="text" name="tempo_resposta" placeholder="Ex.: na hora, algumas horas, no outro dia"></label>
       <label class="q"><span>De onde vêm os seus pacientes?</span><textarea name="origem" placeholder="Instagram, indicação, convênio, anúncio…"></textarea></label>
       <label class="q"><span>Quem responde e vende, e como é essa conversa?</span><textarea name="venda"></textarea></label>
       <label class="q"><span>Quem trabalha com você e o que cada pessoa faz?</span><textarea name="equipe" placeholder="Se for só você, conta também."></textarea></label>
@@ -762,10 +764,13 @@ html:not(.js) .passo{margin-bottom:30px}
       <label class="q"><span>Seu e-mail, para receber o documento</span><input type="email" name="email" autocomplete="email" required></label>
     </fieldset>
     <fieldset class="bloco-f" id="bloco-op" hidden disabled><legend>5 · Para a sessão com a Beatriz</legend>
-      <label class="q"><span>Qual processo do dia a dia mais toma o seu tempo hoje?</span><textarea name="op_processo" placeholder="Ex.: responder dúvidas de paciente, montar dieta, cobrar renovação…"></textarea></label>
-      <label class="q"><span>Que tarefas você repete toda semana e gostaria de tirar das suas mãos?</span><textarea name="op_repetitivo"></textarea></label>
-      <div class="q"><span>Você já usa inteligência artificial no negócio?</span><div class="chips-r">
-        <label><input type="radio" name="op_ia" value="não uso">Não uso</label><label><input type="radio" name="op_ia" value="uso pouco">Uso pouco</label><label><input type="radio" name="op_ia" value="uso no dia a dia">Uso no dia a dia</label></div></div>
+      <label class="q"><span>Se você sumir 15 dias, o que para de funcionar?</span><textarea name="op_sumir"></textarea></label>
+      <label class="q"><span>Que tarefa você repete toda semana e gostaria de tirar das suas mãos?</span><textarea name="op_repetitivo"></textarea></label>
+      <div class="q"><span>Onde ficam os dados dos seus pacientes hoje?</span><div class="chips-r">
+        <label><input type="radio" name="op_dados" value="planilha">Planilha</label><label><input type="radio" name="op_dados" value="sistema">Sistema</label><label><input type="radio" name="op_dados" value="só no WhatsApp">Só no WhatsApp</label><label><input type="radio" name="op_dados" value="misturado">Misturado</label></div></div>
+      <label class="q"><span>Que inteligência artificial você usa hoje, e para quê?</span><textarea name="op_ia" placeholder="Ex.: ChatGPT para legenda. Se não usa nenhuma, pode dizer."></textarea></label>
+      <label class="q"><span>Já tentou alguma automação ou IA que não deu certo? O que aconteceu?</span><textarea name="op_tentou"></textarea></label>
+      <label class="q"><span>Se pudesse delegar uma coisa amanhã, o que seria?</span><textarea name="op_delegar"></textarea></label>
     </fieldset>
     <label class="aceite"><input type="checkbox" id="aceite" required>Autorizo o uso destas informações só para o meu diagnóstico.</label>
     <div class="f-nav"><button class="btn" type="submit" id="btn-salva">Enviar e escolher o horário</button></div>

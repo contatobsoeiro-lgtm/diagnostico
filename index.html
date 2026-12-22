@@ -691,6 +691,14 @@ html:not(.js) .passo{margin-bottom:30px}
 .etapas li.feita{color:var(--osso);border-color:var(--ouro)}.etapas li.agora{color:var(--ouro);border-color:var(--ouro)}
 .tela h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}.tela > p{color:var(--suave);margin-bottom:22px}
 .tela[hidden]{display:none}
+.calma{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--fio);border-left:3px solid var(--ouro);border-radius:var(--raio);padding:16px 18px;margin:4px 0 28px;background:var(--grafite)}
+.calma p{margin:0;font-size:15px;line-height:1.5;color:var(--osso);flex:1 1 260px}.calma p b{color:var(--ouro);font-weight:600}
+.som{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid var(--fio);border-radius:999px;background:none;color:var(--osso);font:500 14px var(--sans);cursor:pointer;flex:none}
+.som:hover{border-color:var(--ouro)}.som i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.som i b{width:3px;height:4px;background:var(--ouro);border-radius:1px}
+.som.on i b{animation:eq 1s ease-in-out infinite}.som.on i b:nth-child(2){animation-delay:.2s}.som.on i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){.som.on i b{animation:none;height:10px}}
 .bloco-f{border:0;padding:0;margin:0 0 26px;min-width:0}
 .bloco-f legend{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin-bottom:14px}
 .q{display:block;margin-bottom:16px}.q > span{display:block;font-size:15.5px;margin-bottom:8px}
@@ -732,7 +740,9 @@ html:not(.js) .passo{margin-bottom:30px}
 
   <form class="tela" data-tela="formulario" id="form-negocio" novalidate>
     <h2>Pagamento confirmado<span id="ola"></span>.</h2>
-    <p>Agora me conta sobre o seu negócio. É com isso que eu chego na sessão com o seu direcionamento pronto. Leva uns 10 minutos.</p>
+    <p>Agora me conta sobre o seu negócio. É com isso que eu chego na sessão com o seu direcionamento pronto.</p>
+    <div class="calma"><p>Reserve <b id="tempo-form">uns 15 minutos</b> com calma, num momento tranquilo. Quanto mais detalhe, mais certeiro fica o seu direcionamento. Se precisar parar, suas respostas ficam salvas neste aparelho e você continua depois.</p>
+    <button type="button" class="som" id="btn-som" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Tocar música calma</span></button></div>
     <fieldset class="bloco-f"><legend>1 · Você e o negócio</legend>
       <label class="q"><span>Qual a sua profissão e especialidade?</span><input type="text" name="profissao" required></label>
       <label class="q"><span>Em que cidade você atende?</span><input type="text" name="cidade"></label>
@@ -873,12 +883,13 @@ html:not(.js) .passo{margin-bottom:30px}
   var minha=document.getElementById('minha'),cont=document.getElementById('continuar'),pedido=null;
   function guarda(n){pedido=n;try{localStorage.setItem('dx_pedido',n)}catch(e){}}
   function tela(t,etapa){
+    if(t!=='formulario'&&window.dxSom)window.dxSom.para();
     minha.hidden=false;document.body.style.overflow='hidden';cont.hidden=true;
     minha.querySelectorAll('.tela').forEach(function(e){e.hidden=e.dataset.tela!==t});
     document.querySelectorAll('#etapas li').forEach(function(li){var i=+li.dataset.e;li.className=i<etapa?'feita':i===etapa?'agora':''});
     minha.scrollTop=0;
   }
-  function fecha(){minha.hidden=true;document.body.style.overflow='';if(pedido)cont.hidden=false}
+  function fecha(){if(window.dxSom)window.dxSom.para();minha.hidden=true;document.body.style.overflow='';if(pedido)cont.hidden=false}
   document.getElementById('fecha-minha').addEventListener('click',fecha);
   document.getElementById('btn-continuar').addEventListener('click',function(){abre(pedido)});
   document.querySelectorAll('[data-abre-recupera]').forEach(function(b){b.addEventListener('click',function(){tela('recupera',0)})});
@@ -907,6 +918,7 @@ html:not(.js) .passo{margin-bottom:30px}
       if(j.status==='pago'){
         document.getElementById('ola').textContent=j.nome?', '+j.nome:'';
         var op=document.getElementById('bloco-op'),pac=j.plano==='estrategico_operacional';op.hidden=!pac;op.disabled=!pac;
+        document.getElementById('tempo-form').textContent=pac?'uns 20 minutos':'uns 15 minutos';
         return j.formulario?mostraAgenda(j):tela('formulario',1);
       }
       var ret=document.getElementById('btn-retomar');
@@ -939,6 +951,50 @@ html:not(.js) .passo{margin-bottom:30px}
       .then(function(r){return r.json()}).then(function(j){b.disabled=false;av.style.color='';if(j.ok){av.textContent='';abre(pedido)}else av.textContent=j.erro||'Não foi possível enviar agora.'})
       .catch(function(){b.disabled=false;av.style.color='';av.textContent='Sem conexão agora. Suas respostas continuam aqui; tente de novo.'});
   });
+
+  /* música calma gerada na página (sem arquivo, sem direito autoral); só toca quando a pessoa pede */
+  (function(){
+    var btn=document.getElementById('btn-som');if(!btn)return;
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.hidden=true;return}
+    var ctx=null,mestre=null,eco=null,timer=null,passo=0,tocando=false;
+    var acordes=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,65]];
+    function hz(m){return 440*Math.pow(2,(m-69)/12)}
+    function prepara(){
+      ctx=new AC();mestre=ctx.createGain();mestre.gain.value=0;
+      var filtro=ctx.createBiquadFilter();filtro.type='lowpass';filtro.frequency.value=1800;
+      eco=ctx.createConvolver();var n=ctx.sampleRate*3,ir=ctx.createBuffer(2,n,ctx.sampleRate);
+      for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+      eco.buffer=ir;var molhado=ctx.createGain();molhado.gain.value=.55;
+      mestre.connect(filtro);filtro.connect(ctx.destination);filtro.connect(eco);eco.connect(molhado);molhado.connect(ctx.destination);
+    }
+    function nota(m,ini,dur,vol,tipo){
+      var o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo;o.frequency.value=hz(m);
+      g.gain.setValueAtTime(0,ini);g.gain.linearRampToValueAtTime(vol,ini+Math.min(1.2,dur*.3));
+      g.gain.exponentialRampToValueAtTime(.0001,ini+dur);o.connect(g);g.connect(mestre);o.start(ini);o.stop(ini+dur+.1);
+    }
+    function compasso(){
+      var t=ctx.currentTime+.05,a=acordes[passo%acordes.length];
+      a.forEach(function(m){nota(m,t,8.5,.05,'sine')});nota(a[0]-12,t,8.5,.06,'sine');
+      var arp=[a[1]+12,a[2]+12,a[3]+12,a[2]+12,a[1]+24,a[3]+12];
+      for(var k=0;k<6;k++){if(Math.random()<.8)nota(arp[k],t+k*1.333,2.6,.035,'triangle')}
+      passo++;
+    }
+    function toca(){
+      if(!ctx)prepara();ctx.resume();tocando=true;
+      mestre.gain.cancelScheduledValues(ctx.currentTime);mestre.gain.setValueAtTime(mestre.gain.value,ctx.currentTime);mestre.gain.linearRampToValueAtTime(.9,ctx.currentTime+2);
+      compasso();timer=setInterval(compasso,8000);
+      btn.classList.add('on');btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='Pausar música';
+    }
+    function para(){
+      if(!tocando)return;tocando=false;clearInterval(timer);
+      mestre.gain.cancelScheduledValues(ctx.currentTime);mestre.gain.setValueAtTime(mestre.gain.value,ctx.currentTime);mestre.gain.linearRampToValueAtTime(0,ctx.currentTime+1.2);
+      setTimeout(function(){if(!tocando)ctx.suspend()},1400);
+      btn.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.querySelector('span').textContent='Tocar música calma';
+    }
+    btn.addEventListener('click',function(){tocando?para():toca()});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)para()});
+    window.dxSom={para:para};
+  })();
   /* rascunho do formulário neste aparelho, para não perder nada se a pessoa sair no meio */
   (function(){var f=document.getElementById('form-negocio'),k='dx_rascunho';
     try{var r=JSON.parse(localStorage.getItem(k)||'{}');Object.keys(r).forEach(function(n){var el=f.elements[n];if(!el)return;if(el.length&&el[0]&&el[0].type==='radio'){[].forEach.call(el,function(o){o.checked=o.value===r[n]})}else el.value=r[n]})}catch(e){}

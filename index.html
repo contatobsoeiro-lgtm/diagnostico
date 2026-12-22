@@ -1008,7 +1008,7 @@ html:not(.js) .passo{margin-bottom:30px}
   var nsu=qs.get('order_nsu');
   if(qs.get('previa')==='formulario'){
     var pacP=qs.get('plano')==='pacote',opP=document.getElementById('bloco-op');opP.hidden=!pacP;opP.disabled=!pacP;
-    document.getElementById('tempo-form').textContent=pacP?'uns 20 minutos':'uns 15 minutos';
+    document.getElementById('tempo-form').textContent=pacP?'uns 15 minutos':'uns 10 minutos';
     document.getElementById('ola').textContent=' (prévia)';tela('formulario',1);
     var bs=document.getElementById('btn-salva');bs.disabled=true;bs.textContent='Prévia: o envio fica desligado';
   }else if(nsu&&/^DX-[a-z0-9-]{8,40}$/.test(nsu)){abre(nsu)}

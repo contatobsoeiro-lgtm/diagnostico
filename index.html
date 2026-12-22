@@ -702,6 +702,7 @@ html:not(.js) .passo{margin-bottom:30px}
 .aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--suave);margin:8px 0 22px}.aceite input{accent-color:var(--ouro);margin-top:3px}
 .f-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .agenda-card{background:var(--grafite);border:1px solid var(--fio);border-radius:var(--raio);padding:22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.agenda-card[hidden],.bloco-f[hidden]{display:none}
 .agenda-card b{display:block;font-size:18px;font-weight:500}.agenda-card span{font-size:14px;color:var(--suave)}
 .agenda-card a[aria-disabled]{opacity:.4;pointer-events:none}
 .agenda-card.ok{border-color:var(--ouro)}.agenda-card.ok .btn{background:transparent;color:var(--ouro);border:1px solid var(--ouro)}
@@ -759,6 +760,12 @@ html:not(.js) .passo{margin-bottom:30px}
       <label class="q"><span>Onde você quer estar daqui a 6 meses?</span><textarea name="meta"></textarea></label>
       <label class="q"><span>O que você quer sair sabendo da sessão?</span><textarea name="expectativa"></textarea></label>
       <label class="q"><span>Seu e-mail, para receber o documento</span><input type="email" name="email" autocomplete="email" required></label>
+    </fieldset>
+    <fieldset class="bloco-f" id="bloco-op" hidden disabled><legend>5 · Para a sessão com a Beatriz</legend>
+      <label class="q"><span>Qual processo do dia a dia mais toma o seu tempo hoje?</span><textarea name="op_processo" placeholder="Ex.: responder dúvidas de paciente, montar dieta, cobrar renovação…"></textarea></label>
+      <label class="q"><span>Que tarefas você repete toda semana e gostaria de tirar das suas mãos?</span><textarea name="op_repetitivo"></textarea></label>
+      <div class="q"><span>Você já usa inteligência artificial no negócio?</span><div class="chips-r">
+        <label><input type="radio" name="op_ia" value="não uso">Não uso</label><label><input type="radio" name="op_ia" value="uso pouco">Uso pouco</label><label><input type="radio" name="op_ia" value="uso no dia a dia">Uso no dia a dia</label></div></div>
     </fieldset>
     <label class="aceite"><input type="checkbox" id="aceite" required>Autorizo o uso destas informações só para o meu diagnóstico.</label>
     <div class="f-nav"><button class="btn" type="submit" id="btn-salva">Enviar e escolher o horário</button></div>
@@ -894,6 +901,7 @@ html:not(.js) .passo{margin-bottom:30px}
     fetch(API+'?order_nsu='+encodeURIComponent(n)).then(function(r){return r.json()}).then(function(j){
       if(j.status==='pago'){
         document.getElementById('ola').textContent=j.nome?', '+j.nome:'';
+        var op=document.getElementById('bloco-op'),pac=j.plano==='estrategico_operacional';op.hidden=!pac;op.disabled=!pac;
         return j.formulario?mostraAgenda(j):tela('formulario',1);
       }
       var ret=document.getElementById('btn-retomar');
